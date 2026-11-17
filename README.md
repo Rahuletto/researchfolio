@@ -54,6 +54,25 @@ bun dev
 
 Open [http://localhost:4321](http://localhost:4321) in your browser to see the result.
 
+### Linting and formatting
+
+The project uses [oxlint](https://oxlint.io) for linting and [oxfmt](https://oxfmt.dev) for formatting:
+
+```bash
+npm run lint
+# or
+bun lint
+```
+
+To apply fixes or format files in place:
+
+```bash
+npm run lint:fix
+npm run format
+```
+
+To check formatting without changing files, run `npm run format:check` (or `bun format:check`).
+
 ## Customization
 
 ### Personal Information
