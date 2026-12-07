@@ -1,13 +1,16 @@
 {
   "name": "researchfolio",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "build:workers": "astro build --config astro.config.cloudflare.mjs",
+    "deploy:workers": "npm run build:workers && wrangler deploy --config wrangler.jsonc",
+    "preview:workers": "astro preview --config astro.config.cloudflare.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
@@ -15,6 +18,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "7.1.9",
     "@astrojs/tailwind": "6.0.0",
     "@rollup/plugin-yaml": "^4.1.2",
@@ -31,6 +35,7 @@
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0"
+    "oxlint": "^1.96.0",
+    "wrangler": "^4.169.1"
   }
 }
